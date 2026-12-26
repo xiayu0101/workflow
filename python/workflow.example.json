@@ -1,0 +1,87 @@
+{
+  "version": 2,
+  "active": "p1",
+  "pipelines": [
+    {
+      "id": "p1",
+      "name": "示例工作流",
+      "config": {
+        "nodes": [
+          {
+            "id": "VideoStreamer_1",
+            "type": "VideoStreamer",
+            "params": {
+              "stream": "data/vtest.avi",
+              "process_frame_interval": 1,
+              "fps": 0,
+              "loop": true,
+              "width": 0
+            },
+            "x": 60,
+            "y": 80
+          },
+          {
+            "id": "ObjectDetector_2",
+            "type": "ObjectDetector",
+            "params": {
+              "model": "models/yolo26n.onnx",
+              "labels": "",
+              "conf": 0.25,
+              "iou": 0.45,
+              "imgsz": 640,
+              "async_mode": true
+            },
+            "x": 290,
+            "y": 80
+          },
+          {
+            "id": "ObjectTracker_3",
+            "type": "ObjectTracker",
+            "params": {
+              "algorithm": "bytetrack",
+              "max_age": 30,
+              "min_hits": 1,
+              "iou_threshold": 0.3,
+              "same_label": true
+            },
+            "x": 520,
+            "y": 80
+          },
+          {
+            "id": "WebDisplay_4",
+            "type": "WebDisplay",
+            "params": {
+              "max_width": 960,
+              "interval": 0,
+              "channel": "",
+              "mode": "jpeg",
+              "jpeg_quality": 80,
+              "show_fps": false,
+              "fps": 0,
+              "crf": 26,
+              "gop": 25,
+              "hw": false
+            },
+            "x": 750,
+            "y": 80
+          }
+        ],
+        "edges": [
+          [
+            "VideoStreamer_1",
+            "ObjectDetector_2"
+          ],
+          [
+            "ObjectDetector_2",
+            "ObjectTracker_3"
+          ],
+          [
+            "ObjectTracker_3",
+            "WebDisplay_4"
+          ]
+        ]
+      },
+      "clone_of": ""
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WF · 轻量工作流编排</title>
+<link rel="stylesheet" href="/static/style.css?v=20261226a">
+</head>
+<body>
+<header>
+  <div class="brand">WF <span>轻量 Node 工作流</span></div>
+  <div class="actions">
+    <select id="config-select" title="选择配置"></select>
+    <button id="btn-config-new" title="新建配置">⊕</button>
+    <button id="btn-config-rename" title="重命名配置">✎</button>
+    <button id="btn-config-delete" title="删除配置">⊖</button>
+    <span class="sep"></span>
+    <button id="btn-new" title="新建工作流">＋</button>
+    <button id="btn-clone" title="复制当前工作流">⧉</button>
+    <button id="btn-save">保存</button>
+    <button id="btn-start" class="primary">▶ 启动</button>
+    <button id="btn-stop">■ 停止</button>
+    <button id="btn-clear">清空</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- 左侧：节点库（编排时用，可折叠） -->
+  <aside class="panel library" id="library-panel">
+    <h3>节点库 <span class="hint">拖到画布</span></h3>
+    <div id="node-library"></div>
+  </aside>
+
+  <!-- 中间：编排画布 / 实时画面 二选一 + 底部日志条 -->
+  <section class="stage">
+    <div class="toolbar">
+      <div class="view-switch" id="view-switch">
+        <button data-view="canvas" class="active" title="编排画布">编排</button>
+        <button data-view="preview" title="实时画面">实时画面 <span class="badge" id="preview-count"></span></button>
+      </div>
+      <span class="status" id="run-status">● 未启动</span>
+      <div id="pipeline-tabs" class="tabs"></div>
+      <button id="btn-lib-toggle" class="tool-btn" title="折叠/展开节点库">☰ 节点库</button>
+      <button id="btn-preview-expand" class="tool-btn" title="全屏查看所有画面">⛶ 全屏</button>
+    </div>
+
+    <div class="stage-body">
+      <div id="canvas-pane" class="stage-pane">
+        <div id="canvas">
+          <svg id="edges"></svg>
+          <div id="nodes-layer"></div>
+        </div>
+        <div class="pane-hint">点标签切换 · 双击改名 · 点连线删除 · 启动后自动切到实时画面</div>
+      </div>
+      <div id="preview-pane" class="stage-pane preview-pane" hidden>
+        <!-- 画面管理：自动探测各通道是否真的有画面（帧在增长），并勾选要显示的通道 -->
+        <div id="live-bar" class="live-bar">
+          <div class="live-bar-row">
+            <button id="live-bar-toggle" class="live-bar-head" title="展开/收起画面管理">▾ 画面管理</button>
+            <span id="live-summary" class="live-summary">正在探测画面…</span>
+            <label class="live-auto" title="开：只自动显示探测到有画面的通道；关：只显示手动勾选的通道"><input type="checkbox" id="live-auto"> 自动跟随有画面</label>
+            <button id="live-all" class="tool-btn" title="勾选全部通道">全部显示</button>
+            <button id="live-reset" class="tool-btn" title="清除手动勾选，恢复自动跟随有画面">恢复默认</button>
+          </div>
+          <div id="live-list" class="live-chips"></div>
+        </div>
+        <div id="preview" class="preview">
+          <div id="preview-placeholder" class="placeholder">点击「▶ 启动」后显示实时画面</div>
+          <div id="preview-grid" class="preview-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="log-resizer" class="resizer h" title="拖动调整日志高度"></div>
+    <div class="log-dock" id="log-dock">
+      <div class="log-bar">
+        <span class="log-title">日志</span>
+        <span class="hint" id="log-hint">新日志自动跟随，滚动或选中文本时暂停跟随</span>
+        <button id="btn-log-follow" class="tool-btn on" title="滚到底部并自动跟随最新日志">跟随最新</button>
+        <button id="btn-log-copy" class="tool-btn" title="复制全部日志">复制</button>
+        <button id="btn-log-clear" class="tool-btn" title="清空本地显示（不影响服务端日志）">清屏</button>
+      </div>
+      <div id="logs" class="logs"></div>
+    </div>
+  </section>
+
+  <div id="inspector-resizer" class="resizer" title="拖动调整右侧宽度"></div>
+  <!-- 右侧：参数 / 实时预览（缩略） -->
+  <aside class="panel inspector" id="inspector-panel">
+    <h3>参数配置 <span class="hint" id="params-subhint"></span></h3>
+    <div id="params-area"><p class="empty">选中一个节点以配置参数</p></div>
+  </aside>
+</main>
+
+<div id="preview-overlay" class="pv-overlay" hidden>
+  <div class="pv-overlay-bar">
+    <span id="pv-overlay-title"></span>
+    <button id="btn-pv-grid" title="显示全部画面">▦</button>
+    <button id="btn-pv-close" title="关闭">✕</button>
+  </div>
+  <div id="pv-overlay-body" class="pv-overlay-body"></div>
+</div>
+
+<script src="/static/app.js?v=20261226a"></script>
+</body>
+</html>

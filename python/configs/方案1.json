@@ -1,0 +1,61 @@
+{
+  "version": 2,
+  "active": "p004d5ae8",
+  "pipelines": [
+    {
+      "id": "p1",
+      "name": "工作流 1",
+      "config": {
+        "nodes": [
+          {
+            "id": "VideoStreamer_1",
+            "type": "VideoStreamer",
+            "params": {
+              "stream": "data/demo.mp4",
+              "process_frame_interval": 1,
+              "fps": 0,
+              "loop": true,
+              "width": 0
+            },
+            "x": 210,
+            "y": 113
+          },
+          {
+            "id": "WebDisplay_4",
+            "type": "WebDisplay",
+            "params": {
+              "max_width": 960,
+              "interval": 0,
+              "channel": "",
+              "mode": "jpeg",
+              "jpeg_quality": 80,
+              "show_fps": false,
+              "fps": 0,
+              "crf": 26,
+              "gop": 25,
+              "hw": false
+            },
+            "x": 551,
+            "y": 145
+          }
+        ],
+        "edges": [
+          [
+            "VideoStreamer_1",
+            "WebDisplay_4"
+          ]
+        ]
+      },
+      "clone_of": ""
+    },
+    {
+      "id": "p004d5ae8",
+      "name": "工作流 2",
+      "config": {
+        "nodes": [],
+        "edges": []
+      },
+      "clone_of": ""
+    }
+  ]
+}

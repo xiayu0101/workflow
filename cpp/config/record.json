@@ -1,0 +1,17 @@
+{
+  "name": "record",
+  "run": { "edge_queue": 8, "overflow": "block", "duration_s": 0 },
+  "nodes": [
+    { "id": "src",   "type": "source.synthetic",
+      "params": { "width": 160, "height": 120, "fps": 10, "frames": 20, "pattern": "moving_block" } },
+    { "id": "inv",   "type": "proc.invert", "params": { "mode": "invert" } },
+    { "id": "stats", "type": "sink.stats",  "params": { "interval_s": 0, "tag": "record" } },
+    { "id": "save",  "type": "sink.ppm",
+      "params": { "dir": "output", "prefix": "block", "every": 5, "max_files": 10 } }
+  ],
+  "edges": [
+    { "from": "src", "to": "inv"   },
+    { "from": "inv", "to": "stats" },
+    { "from": "inv", "to": "save"  }
+  ]
+}

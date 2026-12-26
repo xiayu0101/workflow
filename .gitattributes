@@ -1,0 +1,17 @@
+# 统一换行：源码 LF，Windows 批处理 CRLF，避免 Linux 上脚本因 CRLF 报错
+* text=auto
+*.sh   text eol=lf
+*.py   text eol=lf
+*.cpp  text eol=lf
+*.h    text eol=lf
+*.md   text eol=lf
+*.json text eol=lf
+*.txt  text eol=lf
+*.bat  text eol=crlf
+
+# 二进制文件不做换行转换
+*.mp4 binary
+*.avi binary
+*.png binary
+*.jpg binary
+*.jpeg binary

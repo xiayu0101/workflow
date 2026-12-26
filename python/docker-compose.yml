@@ -1,0 +1,32 @@
+services:
+  wf:
+    build:
+      context: ..
+      dockerfile: python/Dockerfile
+      args:
+        PIP_INDEX_URL: ${PIP_INDEX_URL:-https://pypi.tuna.tsinghua.edu.cn/simple}
+    image: wf-workflow:latest
+    container_name: wf
+    ports:
+      - "${WF_PORT:-8000}:8000"
+    environment:
+      WF_CONFIG: "${WF_CONFIG:-workflow.json}"
+      WF_CONFIG_DIR: "${WF_CONFIG_DIR:-/app/python}"
+      WF_CV_THREADS: "${WF_CV_THREADS:-1}"
+      WF_CAPTURE_IDLE_TTL: "${WF_CAPTURE_IDLE_TTL:-10}"
+      WF_FRAME_BUFFER: "${WF_FRAME_BUFFER:-30}"
+    volumes:
+      # 页面上的编排结果会写回宿主机，容器重建不丢失
+      - ./workflow.json:/app/python/workflow.json
+      # 多份配置方案放这里，页面顶部下拉框可随时切换
+      - ./configs:/app/python/configs
+      # 目标检测模型放宿主机 python/models/，节点「模型路径」填 models/xxx.onnx 即可
+      - ./models:/app/python/models
+      # 需要换成自己的视频时取消下面注释，把文件放进宿主机 python/data/ 目录
+      # - ./data:/app/python/data
+      # 需要自定义 @logic 函数时取消注释
+      # - ./logic:/app/python/logic
+    # 接入 USB 摄像头时取消下面两行注释（宿主机 /dev/video0 对应节点参数 stream=0）
+    # devices:
+    #   - "/dev/video0:/dev/video0"
+    restart: unless-stopped

@@ -1,0 +1,51 @@
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+.venv_*/
+venv/
+
+# ---------- 模型与运行期数据（体积大，不入库；见 docs/MODELS.md） ----------
+models/
+**/models/
+*.onnx
+*.pt
+*.engine
+*.mnn
+*.pth
+*.part
+
+# ---------- C++ 构建产物 / 二进制 ----------
+cpp/build/
+cpp/build-*/
+cpp/dist/
+cpp/dist-*/
+cpp/output/
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dll
+*.exe
+*.pdb
+*.ilk
+cpp/third_party/runtime/
+
+# ---------- 日志 / 临时 / 编辑器 ----------
+*.log
+.workbuddy/
+.edge_*/
+.DS_Store
+Thumbs.db
+output/
+*.png
+*.jpg
+*.jpeg
+!docs/**/*.png
+
+# 测试视频素材（默认演示 python/data/demo.mp4 保留）
+python/data/*
+!python/data/demo.mp4

@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "active": "p1",
+  "pipelines": [
+    {
+      "id": "p1",
+      "name": "工作流 1",
+      "config": {
+        "nodes": [],
+        "edges": []
+      },
+      "clone_of": ""
+    }
+  ]
+}

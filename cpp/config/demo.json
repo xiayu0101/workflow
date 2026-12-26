@@ -1,0 +1,16 @@
+{
+  "name": "demo",
+  "run": { "edge_queue": 4, "overflow": "latest", "duration_s": 0 },
+  "nodes": [
+    { "id": "src",   "type": "source.synthetic",
+      "params": { "width": 320, "height": 240, "fps": 25, "frames": 100, "pattern": "gradient" } },
+    { "id": "gray",  "type": "proc.gray",    "params": { "luma": "bt601" } },
+    { "id": "inv",   "type": "proc.invert",  "params": { "mode": "threshold", "threshold": 100 } },
+    { "id": "stats", "type": "sink.stats",   "params": { "interval_s": 1.0, "tag": "demo" } }
+  ],
+  "edges": [
+    { "from": "src",  "to": "gray"  },
+    { "from": "gray", "to": "inv"   },
+    { "from": "inv",  "to": "stats" }
+  ]
+}

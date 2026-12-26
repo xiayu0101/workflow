@@ -1,0 +1,433 @@
+[
+  {
+    "type": "VideoStreamer",
+    "label": "视频拉流",
+    "category": "source",
+    "params": [
+      {
+        "name": "stream",
+        "label": "视频源(路径/摄像头ID/RTSP)",
+        "type": "text",
+        "default": "data/demo.mp4"
+      },
+      {
+        "name": "fps",
+        "label": "播放帧率(0=按源文件帧率)",
+        "type": "number",
+        "default": 0,
+        "min": 0
+      },
+      {
+        "name": "process_frame_interval",
+        "label": "隔帧处理(每N帧取1帧)",
+        "type": "number",
+        "default": 1,
+        "min": 1
+      },
+      {
+        "name": "loop",
+        "label": "循环播放",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "width",
+        "label": "缩放宽度(0=原尺寸)",
+        "type": "number",
+        "default": 0,
+        "min": 0
+      }
+    ]
+  },
+  {
+    "type": "ObjectDetector",
+    "label": "目标检测",
+    "category": "algorithm",
+    "params": [
+      {
+        "name": "model",
+        "label": "模型路径",
+        "type": "text",
+        "default": "models/yolo26n.onnx",
+        "picker": "model"
+      },
+      {
+        "name": "labels",
+        "label": "类别(空=COCO)",
+        "type": "text",
+        "default": ""
+      },
+      {
+        "name": "conf",
+        "label": "置信度",
+        "type": "number",
+        "default": 0.25,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "name": "iou",
+        "label": "NMS IoU",
+        "type": "number",
+        "default": 0.45,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "name": "imgsz",
+        "label": "输入尺寸",
+        "type": "number",
+        "default": 640,
+        "min": 160
+      },
+      {
+        "name": "async_mode",
+        "label": "异步检测(不阻塞画面)",
+        "type": "bool",
+        "default": true
+      }
+    ]
+  },
+  {
+    "type": "ObjectTracker",
+    "label": "目标跟踪",
+    "category": "algorithm",
+    "params": [
+      {
+        "name": "algorithm",
+        "label": "跟踪算法",
+        "type": "select",
+        "options": [
+          "sort",
+          "bytetrack",
+          "deepsort",
+          "ocsort",
+          "botsort"
+        ],
+        "default": "sort"
+      },
+      {
+        "name": "max_age",
+        "label": "轨迹保留帧数",
+        "type": "number",
+        "default": 30,
+        "min": 1
+      },
+      {
+        "name": "min_hits",
+        "label": "确认前命中次数",
+        "type": "number",
+        "default": 1,
+        "min": 1
+      },
+      {
+        "name": "iou_threshold",
+        "label": "关联 IoU 阈值",
+        "type": "number",
+        "default": 0.3,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "name": "same_label",
+        "label": "仅关联同类目标",
+        "type": "bool",
+        "default": true
+      },
+      {
+        "name": "track_thresh",
+        "label": "高置信度阈值",
+        "type": "number",
+        "default": 0.5,
+        "min": 0,
+        "max": 1,
+        "when": {
+          "algorithm": [
+            "bytetrack",
+            "deepsort",
+            "ocsort",
+            "botsort"
+          ]
+        }
+      },
+      {
+        "name": "low_thresh",
+        "label": "低置信度下限",
+        "type": "number",
+        "default": 0.1,
+        "min": 0,
+        "max": 1,
+        "when": {
+          "algorithm": [
+            "bytetrack",
+            "ocsort",
+            "botsort"
+          ]
+        }
+      },
+      {
+        "name": "appearance_weight",
+        "label": "外观权重",
+        "type": "number",
+        "default": 0.5,
+        "min": 0,
+        "max": 1,
+        "when": {
+          "algorithm": [
+            "deepsort",
+            "botsort"
+          ]
+        }
+      },
+      {
+        "name": "reid_model",
+        "label": "ReID ONNX(空=颜色特征)",
+        "type": "text",
+        "default": "",
+        "picker": "model",
+        "when": {
+          "algorithm": [
+            "deepsort",
+            "botsort"
+          ]
+        }
+      },
+      {
+        "name": "cmc",
+        "label": "相机运动补偿",
+        "type": "bool",
+        "default": true,
+        "when": {
+          "algorithm": "botsort"
+        }
+      }
+    ]
+  },
+  {
+    "type": "WebDisplay",
+    "label": "网页显示",
+    "category": "sink",
+    "params": [
+      {
+        "name": "mode",
+        "label": "显示方式",
+        "type": "select",
+        "options": [
+          "jpeg",
+          "h264"
+        ],
+        "default": "jpeg"
+      },
+      {
+        "name": "max_width",
+        "label": "最大宽度",
+        "type": "number",
+        "default": 960,
+        "min": 160
+      },
+      {
+        "name": "interval",
+        "label": "推流间隔(秒)",
+        "type": "number",
+        "default": 0.0,
+        "min": 0
+      },
+      {
+        "name": "jpeg_quality",
+        "label": "JPEG质量",
+        "type": "number",
+        "default": 80,
+        "min": 10,
+        "max": 100,
+        "when": {
+          "mode": "jpeg"
+        }
+      },
+      {
+        "name": "show_fps",
+        "label": "画面显示帧率",
+        "type": "bool",
+        "default": false,
+        "when": {
+          "mode": "jpeg"
+        }
+      },
+      {
+        "name": "fps",
+        "label": "编码帧率(0=按源)",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 60,
+        "when": {
+          "mode": "h264"
+        }
+      },
+      {
+        "name": "crf",
+        "label": "画质(CRF,越小越清晰)",
+        "type": "number",
+        "default": 26,
+        "min": 18,
+        "max": 40,
+        "when": {
+          "mode": "h264"
+        }
+      },
+      {
+        "name": "gop",
+        "label": "关键帧间隔(帧)",
+        "type": "number",
+        "default": 25,
+        "min": 1,
+        "max": 250,
+        "when": {
+          "mode": "h264"
+        }
+      },
+      {
+        "name": "hw",
+        "label": "优先GPU编码(NVENC,延迟略高)",
+        "type": "bool",
+        "default": false,
+        "when": {
+          "mode": "h264"
+        }
+      },
+      {
+        "name": "channel",
+        "label": "通道名(留空=节点名)",
+        "type": "text",
+        "default": ""
+      }
+    ]
+  },
+  {
+    "type": "Sam3Segmenter",
+    "label": "SAM3 概念分割",
+    "category": "algorithm",
+    "params": [
+      {
+        "name": "model_dir",
+        "label": "SAM3 模型目录",
+        "type": "text",
+        "default": "models/sam3"
+      },
+      {
+        "name": "text_prompt",
+        "label": "默认文本提示",
+        "type": "text",
+        "default": "person"
+      },
+      {
+        "name": "conf",
+        "label": "置信度阈值",
+        "type": "number",
+        "default": 0.5,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "name": "mask_threshold",
+        "label": "掩码阈值",
+        "type": "number",
+        "default": 0.5,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "name": "nms_iou",
+        "label": "NMS IoU",
+        "type": "number",
+        "default": 0.7,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "name": "max_instances",
+        "label": "最大实例数",
+        "type": "number",
+        "default": 20,
+        "min": 1
+      },
+      {
+        "name": "mask_alpha",
+        "label": "掩码叠加透明度",
+        "type": "number",
+        "default": 0.4,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "name": "async_mode",
+        "label": "异步推理(不阻塞画面)",
+        "type": "bool",
+        "default": true
+      }
+    ]
+  },
+  {
+    "type": "YoloESegmenter",
+    "label": "YOLOE 文本分割",
+    "category": "algorithm",
+    "params": [
+      {
+        "name": "model_dir",
+        "label": "YOLOE 模型目录",
+        "type": "text",
+        "default": "models/yoloe"
+      },
+      {
+        "name": "text_prompt",
+        "label": "默认类别(逗号分隔)",
+        "type": "text",
+        "default": "person"
+      },
+      {
+        "name": "conf",
+        "label": "置信度阈值",
+        "type": "number",
+        "default": 0.25,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "name": "nms_iou",
+        "label": "NMS IoU",
+        "type": "number",
+        "default": 0.7,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "name": "mask_threshold",
+        "label": "掩码阈值",
+        "type": "number",
+        "default": 0.5,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "name": "max_instances",
+        "label": "最大实例数",
+        "type": "number",
+        "default": 20,
+        "min": 1
+      },
+      {
+        "name": "mask_alpha",
+        "label": "掩码叠加透明度",
+        "type": "number",
+        "default": 0.4,
+        "min": 0,
+        "max": 1
+      },
+      {
+        "name": "async_mode",
+        "label": "异步推理(不阻塞画面)",
+        "type": "bool",
+        "default": true
+      }
+    ]
+  }
+]

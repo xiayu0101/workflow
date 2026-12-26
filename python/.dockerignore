@@ -1,0 +1,20 @@
+.venv/
+.workbuddy/
+.git/
+.gitignore
+__pycache__/
+*.py[cod]
+*.log
+*.egg-info/
+.pytest_cache/
+Dockerfile
+docker-compose.yml
+.dockerignore
+configs/
+# 模型目录整体挂载进容器；只排除大权重文件，保留级联 xml 便于镜像直接可用
+models/*.onnx
+models/*.pt
+models/*.engine
+deploy.sh
+deploy.bat
+workflow.example.json

@@ -1,0 +1,217 @@
+{
+  "version": 2,
+  "active": "yoloe_demo",
+  "pipelines": [
+    {
+      "id": "pc4911170",
+      "name": "USB 摄像头",
+      "config": {
+        "nodes": [
+          {
+            "id": "src_cam",
+            "type": "VideoStreamer",
+            "params": {
+              "stream": "0",
+              "fps": 0,
+              "loop": true,
+              "width": 0,
+              "process_frame_interval": 1
+            },
+            "x": 67,
+            "y": 149
+          },
+          {
+            "id": "det_cam",
+            "type": "ObjectDetector",
+            "params": {
+              "backend": "onnx",
+              "model": "models/yolo11n.onnx",
+              "labels": "",
+              "conf": 0.25,
+              "iou": 0.45,
+              "imgsz": 640,
+              "async_mode": true
+            },
+            "x": 316,
+            "y": 149
+          },
+          {
+            "id": "trk_cam",
+            "type": "ObjectTracker",
+            "params": {
+              "max_age": 30,
+              "min_hits": 1,
+              "iou_threshold": 0.3,
+              "same_label": true,
+              "algorithm": "sort",
+              "track_thresh": 0.5,
+              "low_thresh": 0.1,
+              "appearance_weight": 0.5,
+              "reid_model": "",
+              "cmc": true
+            },
+            "x": 554,
+            "y": 149
+          },
+          {
+            "id": "WebDisplay_6",
+            "type": "WebDisplay",
+            "params": {
+              "mode": "h264",
+              "max_width": 960,
+              "interval": 0,
+              "jpeg_quality": 80,
+              "show_fps": false,
+              "fps": 0,
+              "crf": 26,
+              "gop": 25,
+              "hw": false,
+              "channel": ""
+            },
+            "x": 797,
+            "y": 149
+          }
+        ],
+        "edges": [
+          [
+            "src_cam",
+            "det_cam"
+          ],
+          [
+            "det_cam",
+            "trk_cam"
+          ],
+          [
+            "trk_cam",
+            "WebDisplay_6"
+          ]
+        ]
+      },
+      "clone_of": ""
+    },
+    {
+      "id": "sam3_demo",
+      "name": "SAM3 概念分割",
+      "config": {
+        "nodes": [
+          {
+            "id": "src_cam",
+            "type": "VideoStreamer",
+            "params": {
+              "stream": "0",
+              "fps": 0,
+              "loop": true,
+              "width": 0,
+              "process_frame_interval": 1
+            },
+            "x": 67,
+            "y": 149
+          },
+          {
+            "id": "sam3",
+            "type": "Sam3Segmenter",
+            "params": {
+              "model_dir": "models/sam3",
+              "text_prompt": "person",
+              "conf": 0.5,
+              "mask_threshold": 0.5,
+              "nms_iou": 0.7,
+              "max_instances": 20,
+              "mask_alpha": 0.4,
+              "async_mode": true
+            },
+            "x": 316,
+            "y": 149
+          },
+          {
+            "id": "WebDisplay_sam3",
+            "type": "WebDisplay",
+            "params": {
+              "mode": "jpeg",
+              "max_width": 960,
+              "interval": 0,
+              "jpeg_quality": 80,
+              "show_fps": false,
+              "channel": ""
+            },
+            "x": 570,
+            "y": 149
+          }
+        ],
+        "edges": [
+          [
+            "src_cam",
+            "sam3"
+          ],
+          [
+            "sam3",
+            "WebDisplay_sam3"
+          ]
+        ]
+      },
+      "clone_of": ""
+    },
+    {
+      "id": "yoloe_demo",
+      "name": "YOLOE 文本分割",
+      "config": {
+        "nodes": [
+          {
+            "id": "src_cam",
+            "type": "VideoStreamer",
+            "params": {
+              "stream": "0",
+              "fps": 0,
+              "loop": true,
+              "width": 0,
+              "process_frame_interval": 1
+            },
+            "x": 67,
+            "y": 149
+          },
+          {
+            "id": "yoloe",
+            "type": "YoloESegmenter",
+            "params": {
+              "model_dir": "models/yoloe",
+              "text_prompt": "person",
+              "conf": 0.25,
+              "nms_iou": 0.7,
+              "mask_threshold": 0.5,
+              "max_instances": 20,
+              "mask_alpha": 0.4,
+              "async_mode": true
+            },
+            "x": 316,
+            "y": 149
+          },
+          {
+            "id": "WebDisplay_yoloe",
+            "type": "WebDisplay",
+            "params": {
+              "mode": "jpeg",
+              "max_width": 960,
+              "interval": 0,
+              "jpeg_quality": 80,
+              "show_fps": false,
+              "channel": ""
+            },
+            "x": 570,
+            "y": 149
+          }
+        ],
+        "edges": [
+          [
+            "src_cam",
+            "yoloe"
+          ],
+          [
+            "yoloe",
+            "WebDisplay_yoloe"
+          ]
+        ]
+      },
+      "clone_of": ""
+    }
+  ]
+}
