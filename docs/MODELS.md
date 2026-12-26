@@ -1,16 +1,34 @@
 # 模型与运行库说明
 
-仓库只包含源码、脚本与配置，**模型权重和 ONNX Runtime 二进制不入库**（总量约 3 GB，GitHub 单文件上限 100 MB）。
-请按下表放到对应后端目录的 `models/`（Python 与 C++ 各自一份，内容相同，可互相拷贝 / 软链接）：
+仓库只包含源码、脚本与配置，**模型权重和 ONNX Runtime 二进制不入库**（总量约 2 GB，GitHub 单文件上限 100 MB）。
+
+统一仓库推荐把模型只存一份，放在项目根的 `models/`，再用目录链接共享给三个调用点（链接本身也不入库）：
 
 ```
-python/models/            cpp/models/ 与 cpp/dist/models/
+workflow_all/models/          ← 唯一的真实模型目录（不入库）
 ├── yolo11n.onnx          YOLO11n 检测（ObjectDetector 默认示例）
 ├── yolo26n.onnx / .pt    YOLO26n 检测（可选）
 ├── sam3/                 SAM3 概念 + 交互分割（约 1.2 GB）
 ├── yoloe/                YOLOE 开放词表文本分割（约 300 MB）
 └── haarcascade_*.xml     OpenCV 人脸/人体级联（Python 端 Haar 回退用）
+
+python/models     → ../models          （Python 后端读取）
+cpp/models        → ../models          （C++ 构建安装源）
+cpp/dist/models   → ../../models       （C++ 运行读取）
+cpp/dist/libs     → ../../third_party/runtime   （ONNX Runtime 运行库）
 ```
+
+Windows 创建目录联接（管理员或普通 cmd 均可）：
+
+```bat
+mklink /J python\models models
+mklink /J cpp\models models
+mklink /J cpp\dist\models models
+mklink /J cpp\dist\libs cpp\third_party\runtime
+```
+
+Linux 用符号链接：`ln -s ../models python/models && ln -s ../models cpp/models && ln -s ../../models cpp/dist/models && ln -s ../../third_party/runtime cpp/dist/libs`。
+不想用链接也可以直接复制（每份约 2 GB）：`cp -r models python/models && cp -r models cpp/models`。
 
 ## 1. 目标检测（YOLO）
 
@@ -62,3 +80,5 @@ C++ 插件在运行时**动态加载** ONNX Runtime，不产生链接期依赖�
 
 `cmake --install` 会把 `cpp/models/` 复制到 `cpp/dist/models/`。模型较大，如果不想复制两份，
 Windows 可用 `mklink /J cpp\dist\models cpp\models`，Linux 可用 `ln -s ../models cpp/dist/models`。
+
+> 已按上面方式把 `cpp\dist\models` 建成指向 `models/` 的目录联接时，再次 `build.bat` / `build.sh` 的最后一步（安装模型）会因源与目标为同一目录而报错或跳过，前面的可执行文件、插件、web 已安装成功，不影响使用；需要更新 `dist/models` 内容时直接在 `models/` 增删即可。
